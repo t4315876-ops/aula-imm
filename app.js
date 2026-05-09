@@ -4,6 +4,7 @@ AFRAME.registerComponent('quiz-manager', {
     init: function () {
         const options = document.querySelectorAll('.option');
         const restartBtn = document.querySelector('.restart-btn');
+        const formBtn = document.querySelector('.form-btn');
         
         options.forEach(option => {
             // Add visual feedback for hover
@@ -30,11 +31,13 @@ AFRAME.registerComponent('quiz-manager', {
                 setTimeout(() => {
                     // Hide current panel
                     this.parentNode.parentNode.setAttribute('visible', 'false');
+                    this.parentNode.parentNode.setAttribute('scale', '0 0 0');
                     
                     // Show next panel
                     const nextPanel = document.getElementById(nextPanelId);
                     if (nextPanel) {
                         nextPanel.setAttribute('visible', 'true');
+                        nextPanel.setAttribute('scale', '1 1 1');
                     }
 
                     // If it's the result panel, update the score text
@@ -57,12 +60,27 @@ AFRAME.registerComponent('quiz-manager', {
             restartBtn.addEventListener('click', function () {
                 score = 0;
                 document.getElementById('result').setAttribute('visible', 'false');
+                document.getElementById('result').setAttribute('scale', '0 0 0');
                 document.getElementById('q1').setAttribute('visible', 'true');
+                document.getElementById('q1').setAttribute('scale', '1 1 1');
                 
                 // Reset colors
                 options.forEach(opt => {
                     opt.setAttribute('color', '#2b5e7d');
                 });
+            });
+        }
+
+        if (formBtn) {
+            formBtn.addEventListener('mouseenter', function () {
+                this.setAttribute('color', '#6dd5ed');
+            });
+            formBtn.addEventListener('mouseleave', function () {
+                this.setAttribute('color', '#4CC3D9');
+            });
+
+            formBtn.addEventListener('click', function () {
+                window.location.href = `form.html?score=${score}`;
             });
         }
 

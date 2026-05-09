@@ -73,7 +73,7 @@
             </a-entity>
 
             <!-- Question 2 -->
-            <a-entity id="q2" class="question-panel" visible="false">
+            <a-entity id="q2" class="question-panel" visible="false" scale="0 0 0">
                 <a-plane position="0 0.5 0" width="3" height="1" color="#111111" opacity="0.8" material="shader: flat; borderRadius: 0.2">
                     <a-text value="2. Risolvi l'equazione: 3x - 7 = 8" align="center" width="2.8" position="0 0 0.01" color="#ffffff"></a-text>
                 </a-plane>
@@ -94,12 +94,16 @@
             </a-entity>
 
             <!-- Result Panel -->
-            <a-entity id="result" class="question-panel" visible="false">
-                <a-plane position="0 0.5 0" width="3" height="1.5" color="#111111" opacity="0.8" material="shader: flat; borderRadius: 0.2">
-                    <a-text id="score-text" value="Quiz Completato!\nPunteggio: 0/2" align="center" width="3" position="0 0.2 0.01" color="#4caf50"></a-text>
+            <a-entity id="result" class="question-panel" visible="false" scale="0 0 0">
+                <a-plane position="0 0.5 0" width="3" height="1.8" color="#111111" opacity="0.8" material="shader: flat; borderRadius: 0.2">
+                    <a-text id="score-text" value="Quiz Completato!\nPunteggio: 0/2" align="center" width="3" position="0 0.3 0.01" color="#4caf50"></a-text>
                     
-                    <a-plane class="clickable restart-btn" position="0 -0.4 0.01" width="1.5" height="0.4" color="#ff5722" material="shader: flat">
+                    <a-plane class="clickable restart-btn" position="-0.75 -0.4 0.01" width="1.2" height="0.4" color="#ff5722" material="shader: flat">
                         <a-text value="Ricomincia" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+
+                    <a-plane class="clickable form-btn" position="0.75 -0.4 0.01" width="1.2" height="0.4" color="#4CC3D9" material="shader: flat">
+                        <a-text value="Invia Dati" align="center" position="0 0 0.01"></a-text>
                     </a-plane>
                 </a-plane>
             </a-entity>
